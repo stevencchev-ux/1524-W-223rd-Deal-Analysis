@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deal Summary — 1524 W 223rd St</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface-2: #f0efe9;
+    --border: #e0dfd7;
+    --border-strong: #c8c7be;
+    --text-primary: #1a1a18;
+    --text-secondary: #6b6b62;
+    --text-tertiary: #9e9d94;
+    --accent: #1a6b3a;
+    --accent-light: #e8f5ee;
+    --accent-text: #145530;
+    --blue: #1a4a8a;
+    --blue-light: #e8eef8;
+    --blue-text: #12336b;
+    --bar-fill: #3a6fd8;
+    --bar-fill-light: #a8c0ef;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  .header {
+    border-bottom: 1.5px solid var(--border-strong);
+    padding-bottom: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .header-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 6px;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .header-sub {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 10px;
+  }
+
+  /* METRIC GRID */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 1.75rem;
+  }
+  .metric {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .metric.highlight {
+    background: var(--blue-light);
+    border-color: #b0c4e8;
+  }
+  .metric-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+  .metric-value {
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+  .metric.highlight .metric-value { color: var(--blue-text); }
+  .metric-sub {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-top: 4px;
+  }
+
+  /* PROJECTION CARD */
+  .projection-card {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .projection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 20px;
+    align-items: center;
+  }
+  .proj-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+  .proj-value {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+  }
+  .proj-value.green { color: var(--accent-text); }
+  .proj-value.mid { font-size: 23px; }
+  .proj-divider {
+    width: 1px;
+    background: var(--border);
+    align-self: stretch;
+    min-height: 50px;
+  }
+  .proj-note {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* TWO COL */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+
+  /* ROW ITEMS */
+  .row-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .row-item:last-child { border-bottom: none; }
+  .row-label { color: var(--text-secondary); }
+  .row-value { font-weight: 500; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+
+  .row-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    border-top: 1.5px solid var(--border-strong);
+    margin-top: 4px;
+  }
+  .row-subtotal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* BAR CHART */
+  .bar-wrap { margin-top: 8px; }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+    font-size: 12px;
+  }
+  .bar-label {
+    width: 128px;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .bar-track {
+    flex: 1;
+    background: var(--surface-2);
+    border-radius: 4px;
+    height: 9px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--bar-fill);
+  }
+  .bar-fill.light { background: var(--bar-fill-light); }
+  .bar-amt {
+    width: 68px;
+    text-align: right;
+    font-weight: 500;
+    color: var(--text-primary);
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+  }
+
+  /* FOOTER SUMMARY */
+  .footer-summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+  }
+  .footer-item-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+  .footer-item-value {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .footer-item-value.blue { color: var(--blue-text); }
+  .footer-item-value.green { color: var(--accent-text); }
+
+  /* PRINT / RESPONSIVE */
+  @media (max-width: 600px) {
+    .two-col { grid-template-columns: 1fr; }
+    .projection-grid { grid-template-columns: 1fr 1fr; }
+    .proj-divider { display: none; }
+  }
+  @media print {
+    body { background: white; padding: 1rem; }
+    .card, .metric, .projection-card, .footer-summary { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <p class="header-tag">Flip deal summary</p>
+    <h1>1524 W 223rd St</h1>
+    <p class="header-sub">Torrance, CA 90501 &nbsp;·&nbsp; 3 bed / 2 bath &nbsp;·&nbsp; 1,152 sq ft</p>
+  </div>
+
+  <!-- ACQUISITION -->
+  <p class="section-label">Acquisition</p>
+  <div class="metric-grid">
+    <div class="metric">
+      <p class="metric-label">Purchase price</p>
+      <p class="metric-value">$660,000</p>
+    </div>
+    <div class="metric">
+      <p class="metric-label">Closing costs (1.75%)</p>
+      <p class="metric-value">$11,550</p>
+      <p class="metric-sub">1.75% of purchase</p>
+    </div>
+    <div class="metric">
+      <p class="metric-label">Reno budget</p>
+      <p class="metric-value">$32,000</p>
+      <p class="metric-sub">Working estimate</p>
+    </div>
+    <div class="metric highlight">
+      <p class="metric-label">Total all-in</p>
+      <p class="metric-value">$703,550</p>
+      <p class="metric-sub">Purchase + closing + reno</p>
+    </div>
+  </div>
+
+  <!-- PROJECTION -->
+  <p class="section-label">Profit projection</p>
+  <div class="projection-card">
+    <div class="projection-grid">
+      <div>
+        <p class="proj-label">Projected ARV</p>
+        <p class="proj-value">$825,000</p>
+      </div>
+      <div class="proj-divider"></div>
+      <div>
+        <p class="proj-label">Total all-in</p>
+        <p class="proj-value mid">$703,550</p>
+      </div>
+      <div class="proj-divider"></div>
+      <div>
+        <p class="proj-label">Gross profit</p>
+        <p class="proj-value green">$121,450</p>
+      </div>
+      <div class="proj-divider"></div>
+      <div>
+        <p class="proj-label">Estimated return</p>
+        <p class="proj-value green">17.3%</p>
+      </div>
+    </div>
+    <p class="proj-note">Gross profit before selling costs, holding costs, and taxes.</p>
+  </div>
+
+  <!-- BUDGET BREAKDOWN -->
+  <p class="section-label">Budget breakdown</p>
+  <div class="two-col">
+
+    <div class="card">
+      <p class="section-label" style="margin-bottom: 12px;">Labor</p>
+      <div class="row-item"><span class="row-label">Demo labor</span><span class="row-value">$760</span></div>
+      <div class="row-item"><span class="row-label">Demo truck + dump</span><span class="row-value">$2,500</span></div>
+      <div class="row-item"><span class="row-label">Tile labor (2 baths)</span><span class="row-value">$1,280</span></div>
+      <div class="row-item"><span class="row-label">Set tubs + plumbing</span><span class="row-value">$700</span></div>
+      <div class="row-item"><span class="row-label">Paint labor</span><span class="row-value">$1,100</span></div>
+      <div class="row-item"><span class="row-label">Door install</span><span class="row-value">$600</span></div>
+      <div class="row-item"><span class="row-label">Cabinet install</span><span class="row-value">$300</span></div>
+      <div class="row-item"><span class="row-label">Recessed light install</span><span class="row-value">$300</span></div>
+      <div class="row-item"><span class="row-label">Drywall (bed 1 ceiling)</span><span class="row-value">$200</span></div>
+      <div class="row-item"><span class="row-label">Flooring labor</span><span class="row-value">$1,100</span></div>
+      <div class="row-item"><span class="row-label">Additional labor</span><span class="row-value">$1,222</span></div>
+      <div class="row-total"><span>Labor total</span><span>$10,062</span></div>
+    </div>
+
+    <div class="card">
+      <p class="section-label" style="margin-bottom: 12px;">Materials</p>
+      <div class="bar-wrap">
+        <div class="bar-row"><span class="bar-label">Kitchen cabinets</span><div class="bar-track"><div class="bar-fill" style="width:18%"></div></div><span class="bar-amt">$3,250</span></div>
+        <div class="bar-row"><span class="bar-label">Bathrooms</span><div class="bar-track"><div class="bar-fill" style="width:21%"></div></div><span class="bar-amt">$3,840</span></div>
+        <div class="bar-row"><span class="bar-label">Appliances</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div><span class="bar-amt">$2,100</span></div>
+        <div class="bar-row"><span class="bar-label">Flooring</span><div class="bar-track"><div class="bar-fill" style="width:11%"></div></div><span class="bar-amt">$1,928</span></div>
+        <div class="bar-row"><span class="bar-label">Countertop</span><div class="bar-track"><div class="bar-fill" style="width:9%"></div></div><span class="bar-amt">$1,500</span></div>
+        <div class="bar-row"><span class="bar-label">Windows</span><div class="bar-track"><div class="bar-fill" style="width:6%"></div></div><span class="bar-amt">$1,050</span></div>
+        <div class="bar-row"><span class="bar-label">Doors</span><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div><span class="bar-amt">$900</span></div>
+        <div class="bar-row"><span class="bar-label">Paint &amp; electrical</span><div class="bar-track"><div class="bar-fill" style="width:5%"></div></div><span class="bar-amt">$900</span></div>
+        <div class="bar-row"><span class="bar-label">Other</span><div class="bar-track"><div class="bar-fill light" style="width:4%"></div></div><span class="bar-amt">$1,150</span></div>
+      </div>
+      <div class="row-subtotal"><span>Subtotal before tax</span><span>$17,618</span></div>
+      <div class="row-subtotal"><span>Sales tax (10.25%)</span><span>$1,805</span></div>
+      <div class="row-total"><span>Materials total</span><span>$19,424</span></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-summary">
+    <div>
+      <p class="footer-item-label">Purchase + closing</p>
+      <p class="footer-item-value">$671,550</p>
+    </div>
+    <div>
+      <p class="footer-item-label">Reno (calculated)</p>
+      <p class="footer-item-value">$29,486</p>
+    </div>
+    <div>
+      <p class="footer-item-label">Total all-in</p>
+      <p class="footer-item-value blue">$703,550</p>
+    </div>
+    <div>
+      <p class="footer-item-label">Projected gross profit</p>
+      <p class="footer-item-value green">$121,450</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
