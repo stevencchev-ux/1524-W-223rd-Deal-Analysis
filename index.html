@@ -121,10 +121,15 @@
   }
   .projection-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 20px;
+    grid-template-columns: 1fr 1px 1fr 1px 1fr 1px 1fr;
+    gap: 0;
     align-items: center;
   }
+  .proj-cell {
+    padding: 0 20px;
+  }
+  .proj-cell:first-child { padding-left: 0; }
+  .proj-cell:last-child { padding-right: 0; }
   .proj-label {
     font-size: 11px;
     color: var(--text-secondary);
@@ -142,7 +147,7 @@
     width: 1px;
     background: var(--border);
     align-self: stretch;
-    min-height: 50px;
+    min-height: 60px;
   }
   .proj-note {
     font-size: 11px;
@@ -266,10 +271,28 @@
   .footer-item-value.green { color: var(--accent-text); }
 
   /* PRINT / RESPONSIVE */
-  @media (max-width: 600px) {
+  @media (max-width: 680px) {
+    body { padding: 1.25rem 1rem; }
+    .header h1 { font-size: 20px; }
     .two-col { grid-template-columns: 1fr; }
-    .projection-grid { grid-template-columns: 1fr 1fr; }
+    .projection-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.25rem 0;
+    }
     .proj-divider { display: none; }
+    .proj-cell { padding: 0; }
+    .proj-cell:nth-child(odd) { padding-right: 12px; border-right: 1px solid var(--border); }
+    .proj-cell:nth-child(even) { padding-left: 12px; }
+    .proj-value { font-size: 22px; }
+    .proj-value.mid { font-size: 20px; }
+    .metric-grid { grid-template-columns: 1fr 1fr; }
+    .footer-summary { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 400px) {
+    .metric-grid { grid-template-columns: 1fr; }
+    .footer-summary { grid-template-columns: 1fr; }
+    .proj-value { font-size: 20px; }
   }
   @media print {
     body { background: white; padding: 1rem; }
@@ -315,22 +338,22 @@
   <p class="section-label">Profit projection</p>
   <div class="projection-card">
     <div class="projection-grid">
-      <div>
+      <div class="proj-cell">
         <p class="proj-label">Projected ARV</p>
         <p class="proj-value">$825,000</p>
       </div>
       <div class="proj-divider"></div>
-      <div>
+      <div class="proj-cell">
         <p class="proj-label">Total all-in</p>
         <p class="proj-value mid">$703,550</p>
       </div>
       <div class="proj-divider"></div>
-      <div>
+      <div class="proj-cell">
         <p class="proj-label">Gross profit</p>
         <p class="proj-value green">$121,450</p>
       </div>
       <div class="proj-divider"></div>
-      <div>
+      <div class="proj-cell">
         <p class="proj-label">Estimated return</p>
         <p class="proj-value green">17.3%</p>
       </div>
